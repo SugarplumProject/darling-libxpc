@@ -115,7 +115,8 @@ static xpc_object_t createSharedMemory(const void* region, size_t length, vm_pro
 XPC_EXPORT
 xpc_object_t xpc_shmem_create(void* region, size_t length)
 {
-	return createSharedMemory(region, length, VM_PROT_READ | VM_PROT_WRITE);
+	// Share the region with the access that the caller has to it: one that it can only read is shared read-only.
+	return createSharedMemory(region, length, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_IS_MASK);
 }
 
 XPC_EXPORT

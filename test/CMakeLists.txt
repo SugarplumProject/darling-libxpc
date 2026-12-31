@@ -136,6 +136,9 @@ install(TARGETS libxpc_test_large_data_wire libxpc_test_string_wire DESTINATION 
 add_darling_executable(libxpc_test_shmem_unaligned shmem-unaligned.c)
 install(TARGETS libxpc_test_shmem_unaligned DESTINATION libexec/darling/usr/libexec)
 
+add_darling_executable(libxpc_test_shmem_readonly_region shmem-readonly-region.c)
+install(TARGETS libxpc_test_shmem_readonly_region DESTINATION libexec/darling/usr/libexec)
+
 
 add_darling_executable(libxpc_test_handler_lifetime handler-lifetime.m)
 
